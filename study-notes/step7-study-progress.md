@@ -4,12 +4,13 @@
 > picking up this repo should read this file first to know exactly where we are.
 > Rule: nothing is marked DONE without evidence (actual code / applied infra / observed output).
 
-Last updated: 2026-12-19 (Step 8 assessment complete; remaining CI verification recorded below)
+Last updated: 2026-12-19 (Step 8 closed by approved CI deferral; Step 9 started)
 
 ## Position
 - Step 6 — HiveBox Phase 4: **DONE**
 - Step 7 — Prep: IaC & Monitoring: **DONE (agreed Azure adaptation for Project 3)**
-- Step 8 — HiveBox Phase 5: **IN PROGRESS** (implementation merged, assessment complete, CI quality/security verification pending)
+- Step 8 — HiveBox Phase 5: **DONE** (assessment complete; CI deferral explicitly approved)
+- Step 9 — Prep: Networking & Security: **IN PROGRESS** (Bastion Host first; lab work not yet verified)
 - Roadmap source: `../devops-roadmap.md` (repo root)
 - Notion roadmap tracker: https://www.notion.so/DevOps-Learning-Roadmap-327875ec8f1b81ce91d9e3109b6dd863
 - Prior knowledge: Kubernetes lessons 1–12 done — notes in `k8s-study-notes.md` (this folder)
@@ -140,9 +141,9 @@ The backup lab needs no further resource cleanup based on the verified resource 
 
 ## Current position — 2026-12-19
 
-Step 8 (HiveBox Phase 5): **in-progress**. Implementation merged in PR #39; the understanding assessment is complete. Helm wrong-path failure and rollback plus Valkey outage and recovery were verified on Windows KIND. See `learning-gaps.md` for the evaluation and retrieval checks, and `../devops-roadmap.md` for delivery evidence.
+Step 8 (HiveBox Phase 5) and Checkpoint 2: **done by approved CI deferral**. Implementation merged in PR #39 and assessment documentation merged in PR #40. The understanding assessment is complete; Helm rollback and Valkey recovery were verified on Windows KIND. Venom, SonarCloud Code Analysis and post-merge Scorecard passed. The SonarQube scanner HTTP 403 and independent Terrascan scan's 18 findings remain deferred, with security findings carried forward. See `learning-gaps.md` and `../devops-roadmap.md` for evidence.
 
-Next action: diagnose the failed SonarQube and SonarCloud checks, verify Terrascan after the scan runs, and close Checkpoint 2. Step 9 remains todo.
+Step 9: **in progress** as of 2026-12-19. Next action: Bastion Host project; explain the secure access path before provisioning. Linux Server Setup and Blue-Green Deployment follow.
 
 ## Teaching format (for continuity)
 Process decision (2026-10-04): follow the learning sequence and gap policy in `../AGENTS.md`. Finish Phase 5, evaluate understanding and close blocking gaps, complete Step 9 and Phases 6–7, then start PlatformForge. Track gaps/evaluations in `learning-gaps.md`; no new technical completion or assessment is claimed by this update.
