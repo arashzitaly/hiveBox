@@ -31,9 +31,9 @@
 | 5 | Prep | Containers & multi-service (Dockerized Service + Multi-Container App) | done |
 | 6 | HiveBox | Phase 4 — Kubernetes + CD pipeline | done |
 | 7 | Prep | IaC & monitoring (IaC on DigitalOcean + Azure + Prometheus & Grafana + Automated DB Backups) | done (3/3; backups completed as agreed Azure adaptation) |
-| 8 | HiveBox | Phase 5 — Production-grade | in-progress (assessment complete; CI verification pending) |
-| — | Milestone | Checkpoint 2 — Production-grade system | todo |
-| 9 | Prep | Networking & security (Bastion Host + Linux Server Setup + Blue-Green Deployment) | todo |
+| 8 | HiveBox | Phase 5 — Production-grade | done (approved CI deferral) |
+| — | Milestone | Checkpoint 2 — Production-grade system | done (approved CI deferral) |
+| 9 | Prep | Networking & security (Bastion Host + Linux Server Setup + Blue-Green Deployment) | in-progress |
 | 10 | HiveBox | Phase 6 — GitOps & optimization | todo |
 | 11 | HiveBox | Phase 7 — Capstone (your own project) | todo |
 | — | Milestone | Checkpoint 3 — Cloud/DevOps Engineer ready | todo |
@@ -273,7 +273,7 @@ Grafana to visualize metrics. These projects give you hands-on practice first.
 **Source:** HiveBox
 **Roadmap module:** Transform — Finishing the Structure
 **URL:** https://devopsroadmap.io/projects/hivebox/#phase-5
-**Status:** in-progress — implementation merged and understanding assessment completed 2026-12-19; required CI quality/security verification remains open.
+**Status:** done — 2026-12-19, by explicit user-approved CI deferral. Implementation merged, understanding assessment complete; deferred findings remain open below.
 
 **Goal:**
 Add caching, storage, Helm packaging, Terraform infrastructure, and end-to-end tests.
@@ -315,12 +315,14 @@ Add caching, storage, Helm packaging, Terraform infrastructure, and end-to-end t
 - Windows KIND lab restored. Helm revision 2 introduced a bad readiness path (HTTP 404), revision 3 rolled back to revision 1, and `/readyz` recovered to 200. Scaling Valkey to zero and back to one produced `200 → 503 → 200`; the same HiveBox Pod remained Running with zero restarts.
 - Understanding assessment completed with guided recall, independent predictions and live diagnostics. Strengths and remaining retrieval checks are recorded in `study-notes/learning-gaps.md`.
 - [PR CI run](https://github.com/arashzitaly/hiveBox/actions/runs/45881797932): Venom passed; SonarQube failed, Terrascan was skipped and the separate SonarCloud quality gate failed. [Merge-commit Scorecard](https://github.com/arashzitaly/hiveBox/actions/runs/45883064356) passed.
-- Next action: diagnose the CI quality failures, rerun Terrascan, verify required checks, and close Checkpoint 2 before Step 9. Step 9 remains todo.
+- [PR #40](https://github.com/arashzitaly/hiveBox/pull/40) merged at `0cc5a16`. Its [CI run](https://github.com/arashzitaly/hiveBox/actions/runs/50509294802) passed Venom and SonarCloud Code Analysis; SonarQube scanner failed at JRE metadata with HTTP 403 while using `SONAR_TOKEN`, and CI Terrascan was skipped. [Post-merge Scorecard](https://github.com/arashzitaly/hiveBox/actions/runs/50509777898) passed.
+- Independent Terrascan verification: `docker run --rm -v "$PWD:/workspace:ro" -w /workspace tenable/terrascan:1.18.11 scan -d k8s -i k8s --iac-version v1 -t k8s --skip-rules AC_K8S_0069` returned exit code 3 with 41 policies validated and 18 findings (6 high, 8 medium, 4 low). Findings cover secrets as environment variables, root admission, seccomp/AppArmor, root filesystem and probe rules; historical manifests and already-set Pod security contexts require triage against rendered active resources.
+- Closure decision (2026-12-19): user explicitly approved closing Step 8 and Checkpoint 2 and beginning Step 9 with the SonarQube scanner failure deferred and Terrascan findings carried into security work. These are unresolved checks, not successful scan evidence.
 
 ---
 
 ### Checkpoint 2 — Production-grade system
-**Status:** todo
+**Status:** done (2026-12-19, approved CI deferral recorded under Step 8)
 
 Full stack project: Python API, Docker, Kubernetes, Helm, Terraform, Prometheus, Grafana, CI/CD.
 The GitHub repository documents the entire SDLC.
@@ -338,7 +340,9 @@ This is an interview-ready portfolio for a DevOps Engineer role.
 - Bastion Host — https://roadmap.sh/projects/bastion-host
 - Linux Server Setup — https://roadmap.sh/projects/linux-server-setup
 - Blue-Green Deployment — https://roadmap.sh/projects/blue-green-deployment
-**Status:** todo
+**Status:** in-progress (started 2026-12-19; lab execution not yet verified)
+
+**Current task:** Bastion Host, first prep project. Explain the public bastion → private host SSH path, then build and verify it. Carry the Phase 5 Terrascan findings forward into security review.
 
 **Why this comes before Phase 6:**
 HiveBox Phase 6 introduces production DNS, certificates, and policy-as-code.
