@@ -31,7 +31,7 @@
 | 5 | Prep | Containers & multi-service (Dockerized Service + Multi-Container App) | done |
 | 6 | HiveBox | Phase 4 — Kubernetes + CD pipeline | done |
 | 7 | Prep | IaC & monitoring (IaC on DigitalOcean + Azure + Prometheus & Grafana + Automated DB Backups) | done (3/3; backups completed as agreed Azure adaptation) |
-| 8 | HiveBox | Phase 5 — Production-grade | todo |
+| 8 | HiveBox | Phase 5 — Production-grade | in-progress (assessment complete; CI verification pending) |
 | — | Milestone | Checkpoint 2 — Production-grade system | todo |
 | 9 | Prep | Networking & security (Bastion Host + Linux Server Setup + Blue-Green Deployment) | todo |
 | 10 | HiveBox | Phase 6 — GitOps & optimization | todo |
@@ -273,7 +273,7 @@ Grafana to visualize metrics. These projects give you hands-on practice first.
 **Source:** HiveBox
 **Roadmap module:** Transform — Finishing the Structure
 **URL:** https://devopsroadmap.io/projects/hivebox/#phase-5
-**Status:** todo
+**Status:** in-progress — implementation merged and understanding assessment completed 2026-12-19; required CI quality/security verification remains open.
 
 **Goal:**
 Add caching, storage, Helm packaging, Terraform infrastructure, and end-to-end tests.
@@ -287,7 +287,7 @@ Add caching, storage, Helm packaging, Terraform infrastructure, and end-to-end t
   - at least `max(1, N - 1)` configured senseBoxes are inaccessible (`N` is the configured count)
   - OR cached content is older than 10 minutes (two cache cycles)
   - OR the last successfully stored snapshot is older than 10 minutes (two storage cycles)
-  - Agreed adaptation (2026-10-17): intentionally replace the official majority threshold with `max(1, N - 1)`; adopt the official OR logic and two-cycle freshness limits. With three configured boxes, two inaccessible boxes trigger failure. A single MinIO save failure does not itself fail the snapshot-age condition. Readiness implementation remains pending.
+  - Agreed adaptation (2026-10-17): intentionally replace the official majority threshold with `max(1, N - 1)`; adopt the official OR logic and two-cycle freshness limits. With three configured boxes, two inaccessible boxes trigger failure. A single MinIO save failure does not itself fail the snapshot-age condition. Readiness was implemented and verified on AKS, by Venom on KIND, and in the December KIND recovery exercise.
 - Configure `/readyz` as Kubernetes readiness probe
 - Create a Helm chart for the application
 - Create Kustomize manifests for infrastructure resources
@@ -309,6 +309,13 @@ Add caching, storage, Helm packaging, Terraform infrastructure, and end-to-end t
 **Done when:**
 - Full stack running: API → caching → storage → Kubernetes → IaC → monitoring → CI/CD
 - All tests pass end-to-end
+
+**Recorded evidence (2026-12-19):**
+- [PR #39](https://github.com/arashzitaly/hiveBox/pull/39) merged at `cd9832f`. Prior delivery evidence includes Valkey, MinIO, Helm/Kustomize, Terraform-provisioned AKS, Grafana metrics and logs, 65 Python tests and five Venom cases; Azure lab cleanup was verified.
+- Windows KIND lab restored. Helm revision 2 introduced a bad readiness path (HTTP 404), revision 3 rolled back to revision 1, and `/readyz` recovered to 200. Scaling Valkey to zero and back to one produced `200 → 503 → 200`; the same HiveBox Pod remained Running with zero restarts.
+- Understanding assessment completed with guided recall, independent predictions and live diagnostics. Strengths and remaining retrieval checks are recorded in `study-notes/learning-gaps.md`.
+- [PR CI run](https://github.com/arashzitaly/hiveBox/actions/runs/45881797932): Venom passed; SonarQube failed, Terrascan was skipped and the separate SonarCloud quality gate failed. [Merge-commit Scorecard](https://github.com/arashzitaly/hiveBox/actions/runs/45883064356) passed.
+- Next action: diagnose the CI quality failures, rerun Terrascan, verify required checks, and close Checkpoint 2 before Step 9. Step 9 remains todo.
 
 ---
 
