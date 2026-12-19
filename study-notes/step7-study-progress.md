@@ -4,11 +4,12 @@
 > picking up this repo should read this file first to know exactly where we are.
 > Rule: nothing is marked DONE without evidence (actual code / applied infra / observed output).
 
-Last updated: 2026-09-27 (Step 7 done and synced to Notion; backup lab resource group and downloaded SSH key absent)
+Last updated: 2026-12-19 (Step 8 assessment complete; remaining CI verification recorded below)
 
 ## Position
 - Step 6 — HiveBox Phase 4: **DONE**
 - Step 7 — Prep: IaC & Monitoring: **DONE (agreed Azure adaptation for Project 3)**
+- Step 8 — HiveBox Phase 5: **IN PROGRESS** (implementation merged, assessment complete, CI quality/security verification pending)
 - Roadmap source: `../devops-roadmap.md` (repo root)
 - Notion roadmap tracker: https://www.notion.so/DevOps-Learning-Roadmap-327875ec8f1b81ce91d9e3109b6dd863
 - Prior knowledge: Kubernetes lessons 1–12 done — notes in `k8s-study-notes.md` (this folder)
@@ -135,7 +136,13 @@ Tracking sync (2026-09-27): The Notion DevOps Learning Roadmap Step 7 overview a
 Step 7: 3/3 agreed prep projects DONE. Project 1 (IaC) DONE — study + build, DigitalOcean AND Azure/AKS.
 Project 2 (Monitoring) DONE — study + build (kube-prometheus-stack + ServiceMonitor + Grafana dashboard on AKS, verified, destroyed).
 Project 3 (Automated DB Backups) DONE for the agreed Azure lab: local database, tarball, restore, Azure Blob upload, installed 12-hour schedule, and manual trigger verified. An elapsed scheduled firing was intentionally not observed to avoid VM charges; the optional download-latest-and-restore script was not built.
-Next action: Step 8 (HiveBox Phase 5) remains TODO. The backup lab needs no further resource cleanup based on the verified resource group and key checks.
+The backup lab needs no further resource cleanup based on the verified resource group and key checks.
+
+## Current position — 2026-12-19
+
+Step 8 (HiveBox Phase 5): **in-progress**. Implementation merged in PR #39; the understanding assessment is complete. Helm wrong-path failure and rollback plus Valkey outage and recovery were verified on Windows KIND. See `learning-gaps.md` for the evaluation and retrieval checks, and `../devops-roadmap.md` for delivery evidence.
+
+Next action: diagnose the failed SonarQube and SonarCloud checks, verify Terrascan after the scan runs, and close Checkpoint 2. Step 9 remains todo.
 
 ## Teaching format (for continuity)
 Process decision (2026-10-04): follow the learning sequence and gap policy in `../AGENTS.md`. Finish Phase 5, evaluate understanding and close blocking gaps, complete Step 9 and Phases 6–7, then start PlatformForge. Track gaps/evaluations in `learning-gaps.md`; no new technical completion or assessment is claimed by this update.
