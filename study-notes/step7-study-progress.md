@@ -4,13 +4,13 @@
 > picking up this repo should read this file first to know exactly where we are.
 > Rule: nothing is marked DONE without evidence (actual code / applied infra / observed output).
 
-Last updated: 2026-12-19 (Step 8 closed by approved CI deferral; Step 9 started)
+Last updated: 2026-12-25 (Step 9 Bastion Host review)
 
 ## Position
 - Step 6 — HiveBox Phase 4: **DONE**
 - Step 7 — Prep: IaC & Monitoring: **DONE (agreed Azure adaptation for Project 3)**
 - Step 8 — HiveBox Phase 5: **DONE** (assessment complete; CI deferral explicitly approved)
-- Step 9 — Prep: Networking & Security: **IN PROGRESS** (Bastion Host first; lab work not yet verified)
+- Step 9 — Prep: Networking & Security: **IN PROGRESS** (Bastion Host done, Linux Server Setup next)
 - Roadmap source: `../devops-roadmap.md` (repo root)
 - Notion roadmap tracker: https://www.notion.so/DevOps-Learning-Roadmap-327875ec8f1b81ce91d9e3109b6dd863
 - Prior knowledge: Kubernetes lessons 1–12 done — notes in `k8s-study-notes.md` (this folder)
@@ -139,11 +139,13 @@ Project 2 (Monitoring) DONE — study + build (kube-prometheus-stack + ServiceMo
 Project 3 (Automated DB Backups) DONE for the agreed Azure lab: local database, tarball, restore, Azure Blob upload, installed 12-hour schedule, and manual trigger verified. An elapsed scheduled firing was intentionally not observed to avoid VM charges; the optional download-latest-and-restore script was not built.
 The backup lab needs no further resource cleanup based on the verified resource group and key checks.
 
-## Current position — 2026-12-19
+## Current position — 2026-12-25
 
 Step 8 (HiveBox Phase 5) and Checkpoint 2: **done by approved CI deferral**. Implementation merged in PR #39 and assessment documentation merged in PR #40. The understanding assessment is complete; Helm rollback and Valkey recovery were verified on Windows KIND. Venom, SonarCloud Code Analysis and post-merge Scorecard passed. The SonarQube scanner HTTP 403 and independent Terrascan scan's 18 findings remain deferred, with security findings carried forward. See `learning-gaps.md` and `../devops-roadmap.md` for evidence.
 
-Step 9: **in progress** as of 2026-12-19. Next action: Bastion Host project; explain the secure access path before provisioning. Linux Server Setup and Blue-Green Deployment follow.
+Step 9: **in progress** since 2026-12-19. Bastion Host done. The learner's handoff records a live ProxyJump login to private-vm, simulated IP flow allow and deny decisions, and cleanup (group absent, resource search empty). Independent reasoning demonstrated after guided practice in the Bastion quiz. See learning-gaps.md for follow-up.
+
+Review the [Bastion Host README](../docs/bastion-host/README.md) for SSH, simulated rule checks and cleanup evidence. Resume with Linux Server Setup. Blue-Green Deployment follows.
 
 ## Teaching format (for continuity)
 Process decision (2026-10-04): follow the learning sequence and gap policy in `../AGENTS.md`. Finish Phase 5, evaluate understanding and close blocking gaps, complete Step 9 and Phases 6–7, then start PlatformForge. Track gaps/evaluations in `learning-gaps.md`; no new technical completion or assessment is claimed by this update.

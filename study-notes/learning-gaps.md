@@ -45,3 +45,12 @@ A gap closes only after independent proof. Keep closed records for retrieval; do
 | P5-06 | Monitoring: confused metrics with log descriptions. | foundational | ready for recheck — identified Loki for log cause after feedback. | Given repeated upload failures, identify the Prometheus counter/rate and Loki log query, and explain which evidence answers frequency versus cause. |
 
 All gaps relate to HiveBox Phase 5. Use the retrieval checks during the next relevant task; close an open check only when the learner produces independent evidence. No additional blocking learning gap was demonstrated by the completed lab.
+
+## Step 9 — Bastion Host quiz, 2026-12-25
+
+Lab and teardown done per handoff. README documented in docs/bastion-host/README.md. Understanding demonstrated after guided practice across 13 questions. No live recovery from a changed rule was observed.
+
+| ID | Evidence and missing concept | Priority and assessment | Later retrieval |
+| --- | --- | --- | --- |
+| S9-01 | Mixed up the Mac and jump host, temporary source port and SSH listener, and first-match order. | Foundational, closed. Independently explained the source-port mismatch, deny at 120 before allow at 150, and why private-nsg needs TCP 22 from 10.0.1.4/32. | Trace both connections with a different jump address and predict a reordered rule set. |
+| S9-02 | Attributed publickey rejection to network filtering and initially inspected the wrong host. | Foundational, demonstrated after coaching. Identified both login stages in Q11 and selected the correct network checks for both timeout cases. Command recall for hostname needed prompting. | During Linux Server Setup, identify the responding host and distinguish login rejection from timeout without hints. Recall hostname and echo "$SSH_CONNECTION" in a live shell. |
