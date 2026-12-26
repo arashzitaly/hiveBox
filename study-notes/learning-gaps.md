@@ -54,3 +54,17 @@ Lab and teardown done per handoff. README documented in docs/bastion-host/README
 | --- | --- | --- | --- |
 | S9-01 | Mixed up the Mac and jump host, temporary source port and SSH listener, and first-match order. | Foundational, closed. Independently explained the source-port mismatch, deny at 120 before allow at 150, and why private-nsg needs TCP 22 from 10.0.1.4/32. | Trace both connections with a different jump address and predict a reordered rule set. |
 | S9-02 | Attributed publickey rejection to network filtering and initially inspected the wrong host. | Foundational, demonstrated after coaching. Identified both login stages in Q11 and selected the correct network checks for both timeout cases. Command recall for hostname needed prompting. | During Linux Server Setup, identify the responding host and distinguish login rejection from timeout without hints. Recall hostname and echo "$SSH_CONNECTION" in a live shell. |
+
+## Linux Server Setup
+
+2026-12-26 · Delivery done. Understanding assessed through guided diagnosis and live verification. The learner compared key lengths and lowercase r counts on two machines, verified the transferred key, then demonstrated a separate login. The coach supplied the repair commands. S9-02 remains available for independent retrieval.
+
+| ID | Trigger and concept | Priority and status | Bounded exercise and independent closure |
+| --- | --- | --- | --- |
+| S9-03 | Counted four failures before 11:20 toward the 11:30 decision and estimated 600 seconds as one hour. Correctly counted five inside the window after coaching. | Foundational, needs reinforcement. Continue to Blue-Green Deployment. | At the next log review, group matching failures by IP, discard events older than findtime and compute expiry from the triggering event. Close after an unaided prediction on a new timeline with two sources and different findtime and bantime. Recheck at Step 9 exit. |
+
+### Error and recovery evidence
+
+- Windows SSH ignored the PEM because another Windows group had access. Restricted the file to the owner, checked `icacls $key`, then logged in. Check local permissions before changing the VM.
+- The second authorized_keys line failed parsing. Key data shortened from 68 to 65 characters and lost all three lowercase r characters. Suspected quoting in the transfer pipeline. A clipboard attempt returned length zero. SCP preserved the fingerprint. Backed up the file, replaced line 2 and verified both fingerprints with `ssh-keygen -lf ~/.ssh/authorized_keys`. Keep the working session until a new login succeeds.
+- Immediately after starting Fail2Ban, systemd reported active while the jail query failed. Later `sudo fail2ban-client status sshd` succeeded without edits. Startup timing is plausible, exact ordering unproven. Check readiness separately from process state.

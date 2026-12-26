@@ -340,11 +340,13 @@ This is an interview-ready portfolio for a DevOps Engineer role.
 - Bastion Host — https://roadmap.sh/projects/bastion-host
 - Linux Server Setup — https://roadmap.sh/projects/linux-server-setup
 - Blue-Green Deployment — https://roadmap.sh/projects/blue-green-deployment
-**Status:** in-progress (started 2026-12-19; lab execution not yet verified)
+**Status:** in-progress (started 2026-12-19; 2 of 3 projects done)
 
-**Current task:** Start Linux Server Setup. Carry the Phase 5 Terrascan findings forward into security review.
+**Current task:** Blue-Green Deployment. Trace the active route and plan a rollback before switching traffic. Carry the Phase 5 Terrascan findings forward into security review.
 
 **Bastion Host:** Lab and cleanup done per learner handoff. Live SSH through ProxyJump reached private-vm. Azure IP flow verify simulated allowed and denied sources. Understanding demonstrated after guided practice in the 13-question Bastion quiz. [Lab README](docs/bastion-host/README.md) documents the configuration and evidence. Bastion Host done.
+
+**Linux Server Setup — done (2026-12-26).** On Ubuntu 24.04, a fresh SSH login using only the Windows-generated ED25519 key returned azureuser on linux-lab-vm. UFW and the Fail2Ban SSH jail survived reboot. Five security updates installed, daily APT timers and security origins verified. Azure group deletion returned false on the existence check. See [study evidence](study-notes/step7-study-progress.md#linux-server-setup) and [retrieval checks](study-notes/learning-gaps.md#linux-server-setup).
 
 **Why this comes before Phase 6:**
 HiveBox Phase 6 introduces production DNS, certificates, and policy-as-code.

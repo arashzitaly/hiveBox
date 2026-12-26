@@ -4,13 +4,13 @@
 > picking up this repo should read this file first to know exactly where we are.
 > Rule: nothing is marked DONE without evidence (actual code / applied infra / observed output).
 
-Last updated: 2026-12-25 (Step 9 Bastion Host review)
+Last updated: 2026-12-26 (Linux Server Setup complete)
 
 ## Position
 - Step 6 — HiveBox Phase 4: **DONE**
 - Step 7 — Prep: IaC & Monitoring: **DONE (agreed Azure adaptation for Project 3)**
 - Step 8 — HiveBox Phase 5: **DONE** (assessment complete; CI deferral explicitly approved)
-- Step 9 — Prep: Networking & Security: **IN PROGRESS** (Bastion Host done, Linux Server Setup next)
+- Step 9 — Prep: Networking & Security: **IN PROGRESS** (2/3 done, Blue-Green Deployment next)
 - Roadmap source: `../devops-roadmap.md` (repo root)
 - Notion roadmap tracker: https://www.notion.so/DevOps-Learning-Roadmap-327875ec8f1b81ce91d9e3109b6dd863
 - Prior knowledge: Kubernetes lessons 1–12 done — notes in `k8s-study-notes.md` (this folder)
@@ -139,13 +139,30 @@ Project 2 (Monitoring) DONE — study + build (kube-prometheus-stack + ServiceMo
 Project 3 (Automated DB Backups) DONE for the agreed Azure lab: local database, tarball, restore, Azure Blob upload, installed 12-hour schedule, and manual trigger verified. An elapsed scheduled firing was intentionally not observed to avoid VM charges; the optional download-latest-and-restore script was not built.
 The backup lab needs no further resource cleanup based on the verified resource group and key checks.
 
-## Current position — 2026-12-25
+## Current position — 2026-12-26
 
 Step 8 (HiveBox Phase 5) and Checkpoint 2: **done by approved CI deferral**. Implementation merged in PR #39 and assessment documentation merged in PR #40. The understanding assessment is complete; Helm rollback and Valkey recovery were verified on Windows KIND. Venom, SonarCloud Code Analysis and post-merge Scorecard passed. The SonarQube scanner HTTP 403 and independent Terrascan scan's 18 findings remain deferred, with security findings carried forward. See `learning-gaps.md` and `../devops-roadmap.md` for evidence.
 
 Step 9: **in progress** since 2026-12-19. Bastion Host done. The learner's handoff records a live ProxyJump login to private-vm, simulated IP flow allow and deny decisions, and cleanup (group absent, resource search empty). Independent reasoning demonstrated after guided practice in the Bastion quiz. See learning-gaps.md for follow-up.
 
-Review the [Bastion Host README](../docs/bastion-host/README.md) for SSH, simulated rule checks and cleanup evidence. Resume with Linux Server Setup. Blue-Green Deployment follows.
+Review the [Bastion Host README](../docs/bastion-host/README.md) for SSH, simulated rule checks and cleanup evidence. Resume with **Blue-Green Deployment**. First trace the route to the active version and identify the rollback switch.
+
+### Linux Server Setup
+
+**Implementation and teardown done · 2026-12-26.** Evidence from the learner’s Windows PowerShell, Azure portal and Ubuntu shell. Goal: administer an Ubuntu 24.04 VM by key, restrict incoming traffic and verify recovery after reboot.
+
+| Check | Command or evidence | Expected and observed |
+| --- | --- | --- |
+| Identity | Windows host fingerprint compared with Azure Run Command, then `whoami`, `hostname`, `sudo -l` | Host key matched. azureuser on linux-lab-vm had sudo access. |
+| SSH | `sudo sshd -T`, `ssh-keygen -lf authorized_keys`, fresh login with agent and config disabled | Password and keyboard-interactive disabled. Both RSA and ED25519 readable. Locally generated ED25519 login succeeded. Root key login remained possible by policy. |
+| Network | NIC NSG and `sudo ufw status verbose` | Public SSH limited to one IPv4 /32 at Azure. UFW denied incoming by default with TCP 22 allowed for IPv4 and IPv6. Fresh SSH succeeded after enabling UFW and rebooting. |
+| Updates | `sudo apt update`, `sudo apt upgrade`, `apt list --upgradable`, `timedatectl` | Five security updates installed. libc6 reboot request cleared, UTC synchronized. Both APT timers scheduled daily, dry run included noble-security and found no eligible packages. |
+| Services and logs | `systemctl is-enabled fail2ban`, `sudo fail2ban-client status sshd`, `sudo journalctl -b _COMM=sshd` | Enabled, active after reboot, SSH journal filter loaded. Successful key login found. Located auth.log, syslog and fail2ban.log. |
+| Cleanup | `az group exists --name hivebox-linux-rg` | false after deletion of the dedicated group containing seven resources. |
+
+**Debrief.** A second shell proved fresh login while the original session stayed open. Windows permissions blocked the first key and a text pipeline damaged the second public key. Next time transfer the public file with scp and compare fingerprints before editing authorized_keys.
+
+**Understanding:** Guided troubleshooting completed. Fail2Ban window reasoning needs reinforcement. No live ban was observed. See [learning gaps](learning-gaps.md#linux-server-setup).
 
 ## Teaching format (for continuity)
 Process decision (2026-10-04): follow the learning sequence and gap policy in `../AGENTS.md`. Finish Phase 5, evaluate understanding and close blocking gaps, complete Step 9 and Phases 6–7, then start PlatformForge. Track gaps/evaluations in `learning-gaps.md`; no new technical completion or assessment is claimed by this update.
