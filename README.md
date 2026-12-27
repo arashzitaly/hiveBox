@@ -25,6 +25,10 @@ The project aims to cover the whole Software Development Life Cycle (SDLC). That
 
 Happy DevOpsing ♾️
 
+## Step 9 — Networking and security
+
+[Bastion Host lab](docs/bastion-host/README.md) — SSH through an Azure jump host, with subnet rules and verification evidence.
+
 ## Before you start
 
 Here is a pre-start checklist:
