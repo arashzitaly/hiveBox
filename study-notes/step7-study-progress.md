@@ -10,7 +10,7 @@ Last updated: 2026-12-26 (Linux Server Setup complete)
 - Step 6 — HiveBox Phase 4: **DONE**
 - Step 7 — Prep: IaC & Monitoring: **DONE (agreed Azure adaptation for Project 3)**
 - Step 8 — HiveBox Phase 5: **DONE** (assessment complete; CI deferral explicitly approved)
-- Step 9 — Prep: Networking & Security: **IN PROGRESS** (2/3 done, Blue-Green Deployment next)
+- Step 9 — Prep: Networking & Security: **DONE** (3/3 labs complete)
 - Roadmap source: `../devops-roadmap.md` (repo root)
 - Notion roadmap tracker: https://www.notion.so/DevOps-Learning-Roadmap-327875ec8f1b81ce91d9e3109b6dd863
 - Prior knowledge: Kubernetes lessons 1–12 done — notes in `k8s-study-notes.md` (this folder)
@@ -143,9 +143,9 @@ The backup lab needs no further resource cleanup based on the verified resource 
 
 Step 8 (HiveBox Phase 5) and Checkpoint 2: **done by approved CI deferral**. Implementation merged in PR #39 and assessment documentation merged in PR #40. The understanding assessment is complete; Helm rollback and Valkey recovery were verified on Windows KIND. Venom, SonarCloud Code Analysis and post-merge Scorecard passed. The SonarQube scanner HTTP 403 and independent Terrascan scan's 18 findings remain deferred, with security findings carried forward. See `learning-gaps.md` and `../devops-roadmap.md` for evidence.
 
-Step 9: **in progress** since 2026-12-19. Bastion Host done. The learner's handoff records a live ProxyJump login to private-vm, simulated IP flow allow and deny decisions, and cleanup (group absent, resource search empty). Independent reasoning demonstrated after guided practice in the Bastion quiz. See learning-gaps.md for follow-up.
+Step 9: **done**. Started 2026-12-19. Bastion Host done. The learner's handoff records a live ProxyJump login to private-vm, simulated IP flow allow and deny decisions, and cleanup (group absent, resource search empty). Independent reasoning demonstrated after guided practice in the Bastion quiz. See learning-gaps.md for follow-up.
 
-Review the [Bastion Host README](../docs/bastion-host/README.md) for SSH, simulated rule checks and cleanup evidence. Resume with **Blue-Green Deployment**. First trace the route to the active version and identify the rollback switch.
+Review the [Bastion Host README](../docs/bastion-host/README.md) for SSH, simulated rule checks and cleanup evidence. Next project step: Step 10, HiveBox Phase 6.
 
 ### Linux Server Setup
 
@@ -163,6 +163,16 @@ Review the [Bastion Host README](../docs/bastion-host/README.md) for SSH, simula
 **Debrief.** A second shell proved fresh login while the original session stayed open. Windows permissions blocked the first key and a text pipeline damaged the second public key. Next time transfer the public file with scp and compare fingerprints before editing authorized_keys.
 
 **Understanding:** Guided troubleshooting completed. Fail2Ban window reasoning needs reinforcement. No live ban was observed. See [learning gaps](learning-gaps.md#linux-server-setup).
+
+### Blue-Green Deployment
+
+All three labs implemented. Blue-Green Deployment done. On Mac, both releases passed readiness. Nginx on port 8080 served Blue 0.0.1, then Green 0.0.2. Stopping Green produced HTTP 502. Manual rollback restored HTTP 200 and Blue 0.0.1 with Green stopped. Evidence from learner Terminal output for `curl -i http://127.0.0.1:8080/version`. Understanding demonstrated after guided practice. The learner verified manual rollback by version through the proxy, held traffic on Blue in a failed readiness scenario, and explained why switching releases cannot repair a shared Valkey outage. Revisit host and container ports during Phase 6 routing work.
+
+**Diagnosis and recovery.** A successful /version response coexisted with /readyz 503. Valkey refused the loopback connection. On hivebox-lab, Valkey returned PONG and MinIO provided the hivebox bucket. Service names connected the releases to their dependencies. Direct checks used Mac ports 8081 and 8082. The public test used Mac 8080 → Nginx 80 → selected app 8080. Checked and reloaded Nginx after changing the target. No continuous uptime measurement.
+
+**Resume:** Step 10, Phase 6 on Azure, not started. Trace the request path before changing routing. [Open retrieval checks](learning-gaps.md#blue-green-deployment) · [Notion roadmap](https://www.notion.so/327875ec8f1b81ce91d9e3109b6dd863).
+
+**Local cleanup verified.** The learner removed all five lab containers and the `hivebox-lab` network. Both `docker ps -a --filter name=hivebox` and `docker network ls --filter name=hivebox-lab` showed headers only. Docker images were retained.
 
 ## Teaching format (for continuity)
 Process decision (2026-10-04): follow the learning sequence and gap policy in `../AGENTS.md`. Finish Phase 5, evaluate understanding and close blocking gaps, complete Step 9 and Phases 6–7, then start PlatformForge. Track gaps/evaluations in `learning-gaps.md`; no new technical completion or assessment is claimed by this update.

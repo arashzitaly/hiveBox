@@ -33,7 +33,7 @@
 | 7 | Prep | IaC & monitoring (IaC on DigitalOcean + Azure + Prometheus & Grafana + Automated DB Backups) | done (3/3; backups completed as agreed Azure adaptation) |
 | 8 | HiveBox | Phase 5 — Production-grade | done (approved CI deferral) |
 | — | Milestone | Checkpoint 2 — Production-grade system | done (approved CI deferral) |
-| 9 | Prep | Networking & security (Bastion Host + Linux Server Setup + Blue-Green Deployment) | in-progress |
+| 9 | Prep | Networking & security (Bastion Host + Linux Server Setup + Blue-Green Deployment) | done |
 | 10 | HiveBox | Phase 6 — GitOps & optimization | todo |
 | 11 | HiveBox | Phase 7 — Capstone (your own project) | todo |
 | — | Milestone | Checkpoint 3 — Cloud/DevOps Engineer ready | todo |
@@ -340,9 +340,11 @@ This is an interview-ready portfolio for a DevOps Engineer role.
 - Bastion Host — https://roadmap.sh/projects/bastion-host
 - Linux Server Setup — https://roadmap.sh/projects/linux-server-setup
 - Blue-Green Deployment — https://roadmap.sh/projects/blue-green-deployment
-**Status:** in-progress (started 2026-12-19; 2 of 3 projects done)
+**Status:** done (all three labs and guided understanding review complete)
 
-**Current task:** Blue-Green Deployment. Trace the active route and plan a rollback before switching traffic. Carry the Phase 5 Terrascan findings forward into security review.
+**Understanding:** Understanding demonstrated after guided practice. The learner verified manual rollback by version through the proxy, held traffic on Blue in a failed readiness scenario, and explained why switching releases cannot repair a shared Valkey outage. Revisit host and container ports during Phase 6 routing work. Carry the Phase 5 Terrascan findings forward into security review.
+
+**Blue-Green Deployment:** On Mac, both releases passed readiness. Nginx on port 8080 served Blue 0.0.1, then Green 0.0.2. Stopping Green produced HTTP 502. Manual rollback restored HTTP 200 and Blue 0.0.1 with Green stopped. The lab sampled responses during a manual switch. Continuous availability and automatic failover were not demonstrated. [Study evidence and cleanup](study-notes/step7-study-progress.md#blue-green-deployment) · [Port review](study-notes/learning-gaps.md#blue-green-deployment)
 
 **Bastion Host:** Lab and cleanup done per learner handoff. Live SSH through ProxyJump reached private-vm. Azure IP flow verify simulated allowed and denied sources. Understanding demonstrated after guided practice in the 13-question Bastion quiz. [Lab README](docs/bastion-host/README.md) documents the configuration and evidence. Bastion Host done.
 

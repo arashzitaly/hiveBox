@@ -61,10 +61,20 @@ Lab and teardown done per handoff. README documented in docs/bastion-host/README
 
 | ID | Trigger and concept | Priority and status | Bounded exercise and independent closure |
 | --- | --- | --- | --- |
-| S9-03 | Counted four failures before 11:20 toward the 11:30 decision and estimated 600 seconds as one hour. Correctly counted five inside the window after coaching. | Foundational, needs reinforcement. Continue to Blue-Green Deployment. | At the next log review, group matching failures by IP, discard events older than findtime and compute expiry from the triggering event. Close after an unaided prediction on a new timeline with two sources and different findtime and bantime. Recheck at Step 9 exit. |
+| S9-03 | Counted four failures before 11:20 toward the 11:30 decision and estimated 600 seconds as one hour. Correctly counted five inside the window after coaching. | Foundational, needs reinforcement. Carry forward to the next log review. | At the next log review, group matching failures by IP, discard events older than findtime and compute expiry from the triggering event. Close after an unaided prediction on a new timeline with two sources and different findtime and bantime. Step 9 closed without independent retest. Recheck at the next log review. |
 
 ### Error and recovery evidence
 
 - Windows SSH ignored the PEM because another Windows group had access. Restricted the file to the owner, checked `icacls $key`, then logged in. Check local permissions before changing the VM.
 - The second authorized_keys line failed parsing. Key data shortened from 68 to 65 characters and lost all three lowercase r characters. Suspected quoting in the transfer pipeline. A clipboard attempt returned length zero. SCP preserved the fingerprint. Backed up the file, replaced line 2 and verified both fingerprints with `ssh-keygen -lf ~/.ssh/authorized_keys`. Keep the working session until a new login succeeds.
 - Immediately after starting Fail2Ban, systemd reported active while the jail query failed. Later `sudo fail2ban-client status sshd` succeeded without edits. Startup timing is plausible, exact ordering unproven. Check readiness separately from process state.
+
+## Blue-Green Deployment
+
+Step 9 delivery done. Guided practice demonstrated rollback, readiness gating and the limits of rollback when Valkey is shared. The learner cited HTTP 200 and version 0.0.1 through the unchanged proxy URL with Green still stopped. No automatic failover or continuous uptime measurement.
+
+| ID | Evidence and gap | Priority and status | Practice and closure |
+| --- | --- | --- | --- |
+| S9-04 | Explained the 502 by assigning the Mac listener to Green. The same number 8080 described two different endpoints. | Foundational, needs independent recheck. Continue to Phase 6. | During the first Azure routing task, trace client → listener → backend using a new port mapping. Predict which endpoint fails if the backend stops and verify against the deployed configuration without hints. Recheck during rollback review. |
+
+**Recovery record.** Stopping Green left Nginx pointing at an unavailable upstream. Blue was ready but received no proxy traffic. Restoring Blue as the target and reloading Nginx recovered service. Next time verify the candidate directly before cutover and the selected version afterward with `curl -i http://127.0.0.1:8080/version`.
