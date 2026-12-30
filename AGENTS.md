@@ -450,3 +450,6 @@ Gap records: `study-notes/learning-gaps.md`. Read them alongside the study progr
 ## File Parity Rule
 - `AGENTS.md` and `CLAUDE.md` must remain content-equivalent except for the first title line.
 - Any policy update to one must be mirrored to the other in the same change.
+
+## Reply style
+Keep the existing structure and required formats. For longer replies, use a few clear headings with relevant emoji (🔎 Findings, 💡 Recommendation). Bold key outcomes sparingly. Use ✅ for verified results, 🧪 for checks and ⚠️ for risks or gaps. Keep simple chats plain. When a save prompt is required, group the proposed change and destination under 💾 Save proposal at the end, then put the required confirmation on its own line. Preserve all save rules.
